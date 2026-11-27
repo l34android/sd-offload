@@ -1,0 +1,26 @@
+#!/bin/bash
+# Stub de diskutil para tests. Registra cada llamada en $STUB_LOG.
+#   STUB_SD_PATH    ruta que se comporta como la SD (disk9)
+#   STUB_REMOVABLE  valor de "Removable Media" para la SD (defecto: Removable)
+#   STUB_PROTOCOL   valor de "Protocol" para la SD (defecto: USB)
+echo "diskutil $*" >> "${STUB_LOG:-/dev/null}"
+case "$1" in
+  info)
+    if [ "$2" = "${STUB_SD_PATH:-}" ]; then
+      cat <<EOF
+   Device Identifier:         disk9s1
+   Part of Whole:             disk9
+   Device / Media Name:       SD Card Reader
+   Volume Name:               $(basename "$2")
+   Protocol:                  ${STUB_PROTOCOL:-USB}
+   Disk Size:                 ${STUB_DISK_SIZE:-128.0 GB (128043712512 Bytes)}
+   Removable Media:           ${STUB_REMOVABLE:-Removable}
+EOF
+    elif [ "$2" = "/" ]; then
+      printf '   Part of Whole:             disk3\n   Removable Media:           Fixed\n'
+    else
+      printf '   Part of Whole:             disk5\n   Removable Media:           Fixed\n'
+    fi ;;
+  list) echo "/dev/$(basename "$2") (external, physical):" ;;
+  unmountDisk|eraseDisk|eject) exit 0 ;;
+esac
