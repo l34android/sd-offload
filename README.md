@@ -21,7 +21,7 @@ con el sistema de archivos que pide cada equipo.
    - `drone/` → nombres `DJI_*`, carpetas `DJI_001`, `100MEDIA`, `PANORAMA`, `HYPERLAPSE`.
    - `insta/` → extensiones `.insv` / `.insp`, carpetas `Camera01`, nombres `VID_AAAAMMDD_…` / `IMG_AAAAMMDD_…`.
    - Si un archivo no tiene firma clara, va con el tipo del resto de la tarjeta. Si la tarjeta mezcla ambos y hay archivos ambiguos, se detiene.
-3. **Excluye** los `.LRV` (vistas previas de Insta360) y la basura de macOS (`._*`, `.DS_Store`, `.Spotlight-V100`…). Con `--skip-lrf` excluye también los `.LRF` de DJI, que son el equivalente.
+3. **Excluye** los `.LRV` (vistas previas de Insta360) junto con sus auxiliares (`*.lrv.*`), las miniaturas `*.thumbnail.bin` y la basura de macOS (`._*`, `.DS_Store`, `.Spotlight-V100`…). Con `--skip-lrf` excluye también los `.LRF` de DJI, que son el equivalente.
 4. **Copia** a `<tipo>/<fecha de captura>/<ruta original dentro de DCIM>`, conservando la fecha de modificación. Lee la SD una sola vez: el hash se calcula mientras copia.
    - Si el archivo ya estaba copiado e idéntico, no lo duplica, así que podés correrlo dos veces sin problema.
    - Si existe otro distinto con el mismo nombre, guarda el nuevo como `_1`, `_2`…

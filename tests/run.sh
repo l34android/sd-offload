@@ -34,6 +34,12 @@ make_insta() {
   mkfile "$SD/DCIM/Camera01/LRV_20261120_101010_01_001.lrv" 900
   mkfile "$SD/DCIM/Camera01/IMG_20261120_111111_00_002.insp" 800
   mkfile "$SD/DCIM/fileinfo_list.list" 20
+  mkfile "$SD/DCIM/Camera01/VID_20261122_102118_023.mp4" 3000 "2026-11-22 10:21"
+  mkfile "$SD/DCIM/Camera01/VID_20261122_102118_023.mp4.thumbnail.bin" 600 "2026-11-22 10:21"
+  mkfile "$SD/DCIM/Camera01/VID_20261122_102118_023.mp4.metadata.bin" 12 "2026-11-22 10:21"
+  mkfile "$SD/DCIM/Camera01/LRV_20261122_102118_023.lrv" 600 "2026-11-22 10:21"
+  mkfile "$SD/DCIM/Camera01/LRV_20261122_102118_023.lrv.thumbnail.bin" 600 "2026-11-22 10:21"
+  mkfile "$SD/DCIM/Camera01/LRV_20261122_102118_023.lrv.metadata.bin" 12 "2026-11-22 10:21"
 }
 
 echo "1. Tarjeta DJI completa"
@@ -62,6 +68,10 @@ setup; make_insta; run -y
 check "insv en insta/fecha"           "[ -f '$DEST/insta/2026-11-20/Camera01/VID_20261120_101010_00_001.insv' ]"
 check "insp en insta/fecha"           "[ -f '$DEST/insta/2026-11-20/Camera01/IMG_20261120_111111_00_002.insp' ]"
 check "NO copia .lrv"                 "! find '$DEST' -iname '*.lrv' | grep -q ."
+check "NO copia auxiliares de .lrv"   "! find '$DEST' -iname '*.lrv.*' | grep -q ."
+check "NO copia .thumbnail.bin"       "! find '$DEST' -iname '*.thumbnail.bin' | grep -q ."
+check "copia mp4 de Ace/Go"           "[ -f '$DEST/insta/2026-11-22/Camera01/VID_20261122_102118_023.mp4' ]"
+check "conserva .metadata.bin del mp4" "[ -f '$DEST/insta/2026-11-22/Camera01/VID_20261122_102118_023.mp4.metadata.bin' ]"
 check "archivo sin firma va a insta"  "[ -f '$DEST/insta/2026-11-20/fileinfo_list.list' ]"
 check "nombre X4"                     "grep -q 'eraseDisk ExFAT X4 MBRFormat' '$STUB_LOG'"
 

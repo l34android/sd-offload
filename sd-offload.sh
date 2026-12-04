@@ -10,7 +10,7 @@
 #
 set -uo pipefail
 
-VERSION="1.0.0"
+VERSION="1.1.0"
 PROG="sd-offload"
 
 # ---------------------------------------------------------------- defaults ---
@@ -149,7 +149,8 @@ exclude_reason() {
   local name; name="$(lower "${1##*/}")"
   case "$name" in
     ._*|.ds_store) echo "basura de macOS"; return ;;
-    *.lrv)         echo "vista previa Insta360 (.LRV)"; return ;;
+    *.lrv|*.lrv.*) echo "vista previa Insta360 (.LRV y sus auxiliares)"; return ;;
+    *.thumbnail.bin) echo "miniatura Insta360 (.thumbnail.bin)"; return ;;
     *.lrf)         [ "$SKIP_LRF" = 1 ] && { echo "proxy DJI (.LRF)"; return; } ;;
   esac
 }
